@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSE Demo: Export Report Progress</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="demo-card">
+    <header>
+      <p class="eyebrow">ASP.NET Core + EventSource</p>
+      <h1>SSE Demo: Export Report Progress</h1>
+      <p class="intro">Watch a simulated report export stream progress from the server in real time.</p>
+    </header>
+
+    <section class="controls" aria-label="Export controls">
+      <label class="checkbox-row">
+        <input id="simulate-failure" type="checkbox">
+        Simulate failure
+      </label>
+      <button id="start-export" type="button">Start Export</button>
+    </section>
+
+    <section class="status-grid" aria-label="Export status">
+      <div><span>Job ID</span><strong id="job-id">-</strong></div>
+      <div><span>Status</span><strong id="status">Idle</strong></div>
+      <div><span>Connection</span><strong id="connection">Disconnected</strong></div>
+    </section>
+
+    <section class="progress-section" aria-labelledby="progress-label">
+      <div class="progress-heading">
+        <span id="progress-label">Progress</span>
+        <strong id="progress-value">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Event log</h2>
+      <ol id="logs" class="logs" aria-live="polite">
+        <li class="empty-log">No logs yet</li>
+      </ol>
+    </section>
+
+    <section class="result-section">
+      <h2>Result</h2>
+      <div id="result" aria-live="polite">-</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
